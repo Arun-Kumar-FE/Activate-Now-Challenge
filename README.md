@@ -84,7 +84,8 @@ Validation (enforced on both client and server):
 
 ## Database schema
 
-Managed by Flyway (`backend/src/main/resources/db/migration`, V1 schema, V2 seed, V3 fee widget fields).
+Managed by Flyway (`backend/src/main/resources/db/migration`): V1 schema, V2 seed, V3 fee widget fields,
+V4 student profile picture.
 
 ```
 schools(id PK, name, logo_url)
@@ -103,8 +104,9 @@ activations(id PK, student_id FK UNIQUE, full_name, phone, email, pan, status, c
   validating and sending; the rule remains `+91` plus 10 digits.
 - Email must end in `.com`, as specified; stricter than real-world email rules.
 - PAN and the name on the PAN card are upper-cased as you type.
-- The student photo and school logo come from `avatar_url` / `logo_url`; with none set, the UI shows initials and a
-  plain circle. The design's photo is not included.
+- The student photo and school logo come from `avatar_url` / `logo_url`. The seeded student's photo is stored as
+  `/avatars/student-1.jpg` (migration `V4`) and served by the Angular app from `frontend/public/avatars/`. With no
+  URL set, the UI shows initials and a plain circle.
 - PAN is never logged and is returned masked (`ABCDE****F`). It is stored unencrypted at rest in this assessment
   build; production would encrypt it.
 - Colours and sizes in `frontend/src/styles/_tokens.scss` and the component styles were estimated from a screenshot
