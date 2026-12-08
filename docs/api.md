@@ -10,7 +10,7 @@ No authentication: the app uses the seeded student (id `1`).
 200:
 ```json
 {
-  "student": { "id": 1, "fullName": "Jessica John Jones", "grade": "FS1 Acacia", "avatarUrl": null },
+  "student": { "id": 1, "fullName": "Jessica John Jones", "grade": "FS1 Acacia", "avatarUrl": "/avatars/student.jpg" },
   "school":  { "id": 1, "name": "Greenfield International School", "logoUrl": null },
   "fee": { "annualFee": 340000.00, "interestRate": 0.00, "currency": "INR" },
   "activationStatus": "NOT_ACTIVATED"
