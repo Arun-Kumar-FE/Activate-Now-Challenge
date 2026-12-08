@@ -20,7 +20,8 @@ docker-compose.yml   MySQL (+ backend)
 
 Frontend structure: `src/app/core` (models, ApiService, error normalising), `src/app/shared` (validators,
 uppercase directive), `src/app/features/dashboard` (page + `profile-header`, `fee-widget`, `activation-modal`),
-`src/styles/_tokens.scss` (design tokens as CSS variables).
+`src/styles/_tokens.scss` (design tokens as CSS variables), `public/avatars/` (profile pictures served at
+`/avatars/...`; the DB stores the URL in `students.avatar_url`).
 
 ## Commands
 
@@ -80,5 +81,5 @@ Frontend
 
 ## Do not
 
-- Do not hardcode dashboard/fee/student data outside Flyway seed files.
+- Do not hardcode dashboard/fee/student data (including image URLs) outside Flyway seed files.
 - Do not add dependencies without a reason noted in the PR/commit message.
